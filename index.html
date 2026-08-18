@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Little Surprise for Priyanka ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Full-screen animated background canvas -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Full-screen celebration canvas -->
+    <canvas id="celebration-canvas" class="hidden"></canvas>
+    
+    <!-- Main Interactive App Container -->
+    <main id="app-container">
+        
+        <!-- ================= PAGE 1: LOGIN ================= -->
+        <section id="login-section" class="active">
+            <div class="glass-card login-card animate-fade-in">
+                <div class="card-icon heart-pulse">❤️</div>
+                <h1 class="romantic-title">Welcome, Priyanka ❤️</h1>
+                <p class="subtitle">A little surprise is waiting for you...</p>
+                
+                <form id="login-form" autocomplete="off" onsubmit="return false;">
+                    <div class="input-group">
+                        <label for="username">Name</label>
+                        <input type="text" id="username" placeholder="Enter your name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    
+                    <div id="login-error" class="error-msg hidden">Oops... try again ❤️</div>
+                    
+                    <button type="submit" id="login-btn" class="glow-button">Enter ❤️</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: LOVE QUESTION ================= -->
+        <section id="love-question-section" class="hidden">
+            <div class="glass-card question-card">
+                <div class="waving-hand" id="wave-hand">👋</div>
+                <h1 class="greeting-heading">Hi Priyanka ❤️</h1>
+                <h2 class="question-heading">
+                    Do you <span class="glow-text-love">love</span> <span class="romantic-font-tharun">Tharun</span>?
+                </h2>
+                
+                <div class="button-container" id="love-buttons">
+                    <button id="love-yes-btn" class="glow-button yes-btn">Yes ❤️</button>
+                    <button id="love-no-btn" class="no-btn">No 😢</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: MARRIAGE QUESTION ================= -->
+        <section id="marriage-question-section" class="hidden">
+            <div class="glass-card question-card">
+                <div class="proposal-icon-container">
+                    <span class="proposal-heart heart-pulse">❤️</span>
+                    <span class="proposal-ring ring-sparkle">💍</span>
+                </div>
+                <h2 class="question-heading">
+                    Will you <span class="glow-text-marry">marry</span> <span class="romantic-font-me">me</span>? 💍
+                </h2>
+                
+                <div class="button-container" id="marriage-buttons">
+                    <button id="marriage-yes-btn" class="glow-button yes-btn">Yes ❤️</button>
+                    <button id="marriage-no-btn" class="no-btn">No 😢</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: FINAL CELEBRATION ================= -->
+        <section id="celebration-section" class="hidden">
+            
+            <div class="glass-card celebration-card">
+                <div class="celebration-icon pulse-double">💖</div>
+                <h1 class="thanks-title glow-text-gold">Thank You, Priyanka ❤️</h1>
+                <p class="final-subtitle font-playfair">I knew you would say YES! 💕</p>
+                <p class="forever-text">Forever starts here... 💍❤️</p>
+                
+                <button id="play-again-btn" class="glow-button reset-btn">Play Again ❤️</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App Script -->
+    <script src="./script.js"></script>
+</body>
+</html>

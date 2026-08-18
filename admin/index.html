@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Dashboard 🔐</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Admin Styling -->
+    <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+    <div id="admin-app-container">
+        
+        <!-- ================= LOCKSCREEN (LOGIN) ================= -->
+        <section id="admin-login-section" class="active">
+            <div class="glass-card login-card animate-fade-in">
+                <div class="card-icon">🔐</div>
+                <h1 class="dashboard-title">Love Dashboard 🔐</h1>
+                <p class="subtitle">Enter the password to access analytics</p>
+                
+                <form id="admin-login-form" autocomplete="off" onsubmit="return false;">
+                    <div class="input-group">
+                        <label for="admin-password">Admin Password</label>
+                        <input type="password" id="admin-password" placeholder="Enter password" required>
+                    </div>
+                    
+                    <div id="admin-login-error" class="error-msg hidden">Access Denied ❤️</div>
+                    
+                    <button type="submit" id="admin-login-btn" class="glow-button">Open Dashboard 🔑</button>
+                </form>
+                
+                <!-- Hidden/Debug Mechanism to populate demo responses for validation -->
+                <div class="debug-mechanism">
+                    <button id="load-demo-data-btn" class="debug-btn">Load Demo Data (Dev Mode)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN DASHBOARD ================= -->
+        <section id="admin-dashboard-section" class="hidden">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title-glow">Love Dashboard ❤️</h1>
+                    <p class="subtitle">Response Analytics</p>
+                </div>
+                <button id="admin-logout-btn" class="ctrl-btn logout-btn">Logout 🔒</button>
+            </div>
+
+            <!-- 4 major statistics cards -->
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon pink-color">❤️</div>
+                    <div class="stat-label">Total Visits</div>
+                    <div class="stat-value" id="stat-total-visits">0</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon red-color">💖</div>
+                    <div class="stat-label">Love - YES</div>
+                    <div class="stat-value" id="stat-love-yes">0</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon blue-color">💍</div>
+                    <div class="stat-label">Marriage - YES</div>
+                    <div class="stat-value" id="stat-marriage-yes">0</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon purple-color">😢</div>
+                    <div class="stat-label">No Attempts</div>
+                    <div class="stat-value" id="stat-no-attempts">0</div>
+                </div>
+            </div>
+
+            <!-- Table of responses / card grids -->
+            <div class="responses-container glass-card">
+                <div class="table-header">
+                    <h2>Recent Responses</h2>
+                    
+                    <div class="table-actions">
+                        <button id="btn-refresh" class="ctrl-btn refresh-btn">Refresh 🔄</button>
+                        <button id="btn-export" class="ctrl-btn export-btn">Export Responses 📥</button>
+                        <button id="btn-clear" class="ctrl-btn danger-btn">Clear All Data 🗑️</button>
+                    </div>
+                </div>
+
+                <!-- Desktop Table View -->
+                <div class="table-wrapper">
+                    <table class="responses-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Love Tharun</th>
+                                <th>Marry Tharun</th>
+                                <th>Love No Attempts</th>
+                                <th>Marriage No Attempts</th>
+                                <th>Device</th>
+                                <th>Browser</th>
+                                <th>Date & Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="responses-table-body">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Cards View -->
+                <div id="responses-mobile-cards" class="mobile-cards-grid">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Frontend-only warning note -->
+            <footer class="dashboard-footer">
+                <p class="warning-text">⚠️ <strong>Frontend-only dashboard</strong>: Response data is stored locally in this browser's <code>localStorage</code>.</p>
+            </footer>
+        </section>
+
+        <!-- Custom confirmation modal for clearing data -->
+        <div id="confirm-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-card">
+                <h3>Are you sure you want to delete all response data?</h3>
+                <p>This action is permanent. Both visitor stats and response history will be cleared.</p>
+                <div class="modal-buttons">
+                    <button id="modal-cancel-btn" class="modal-btn cancel-btn">Cancel</button>
+                    <button id="modal-delete-btn" class="modal-btn delete-btn">Delete Everything</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Admin dashboard script -->
+    <script src="./admin.js"></script>
+</body>
+</html>
